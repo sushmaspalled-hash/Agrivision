@@ -1,0 +1,406 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f8f2;
+    color: #263b2b;
+}
+
+header {
+    background: #14532d;
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 28px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+.hero {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 45px;
+    text-align: center;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: #166534;
+    margin-bottom: 15px;
+}
+
+.hero > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+form {
+    padding: 25px;
+    background: #f0fdf4;
+    border: 2px dashed #86b99a;
+    border-radius: 15px;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 15px auto 25px;
+    max-width: 100%;
+}
+
+button {
+    background: #15803d;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #166534;
+}
+
+.result {
+    margin-top: 35px;
+    padding: 30px;
+    background: #ecfdf5;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.result h2 {
+    text-align: center;
+    color: #166534;
+    margin-bottom: 20px;
+}
+
+.result img {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+.result p {
+    padding: 10px;
+    border-bottom: 1px solid #d1fae5;
+}
+
+.error {
+    color: red;
+    margin-top: 15px;
+}
+
+footer {
+    background: #14532d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        margin: 25px 15px;
+        padding: 25px 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+
+/* AGRIVISION PROFESSIONAL DASHBOARD */
+
+.dashboard-page {
+    background: #f2f7f2;
+    margin: 0;
+    color: #243b2c;
+}
+
+.dashboard-header {
+    background: #14532d;
+    color: white;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    margin: 5px 0 0;
+}
+
+.dashboard-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.dashboard-header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dashboard-container {
+    width: 86%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.dashboard-heading p,
+.chart-heading p {
+    color: #718078;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    border-left: 5px solid #26945a;
+}
+
+.stat-card span {
+    font-size: 15px;
+    font-weight: 600;
+    color: #607368;
+}
+
+.stat-card h2 {
+    font-size: 34px;
+    margin: 15px 0 5px;
+    color: #14532d;
+}
+
+.stat-card p {
+    color: #89968e;
+    margin: 0;
+    font-size: 13px;
+}
+
+.chart-section {
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.chart-heading h2 {
+    margin-top: 0;
+}
+
+#diseaseChart {
+    width: 100%;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.dashboard-actions a {
+    background: #176b3a;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.dashboard-actions a:hover {
+    background: #104d2a;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 20px;
+    color: #718078;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-container {
+        width: 92%;
+    }
+
+    .dashboard-header {
+        padding: 20px;
+    }
+}
+
+/* RECENT PREDICTIONS TABLE */
+
+.recent-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 750px;
+}
+
+.recent-table th {
+    background: #eaf4ec;
+    color: #14532d;
+    padding: 15px;
+    text-align: left;
+}
+
+.recent-table td {
+    padding: 14px;
+    border-bottom: 1px solid #e5eee7;
+}
+
+.recent-table img {
+    height: 48px;
+    width: 55px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.recent-table tr:hover {
+    background: #f5faf5;
+}
+
+.history-button {
+    display: inline-block;
+    margin-top: 20px;
+    background: #176b3a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.history-button:hover {
+    background: #104d2a;
+}
+
+/* LEAF SEVERITY CARD */
+
+.severity-card {
+    background: #edf8ef;
+    border-left: 5px solid #26945a;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.severity-card h3 {
+    color: #14532d;
+    margin-top: 0;
+}
+
+.severity-card p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.gradcam-card {
+    background: #f0f7f1;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.gradcam-card h3 {
+    color: #14532d;
+}
+
+.gradcam-card img {
+    display: block;
+    margin: 15px auto;
+}
+
+/* CONFIDENCE RELIABILITY */
+
+.confidence-card {
+    background: #eef5ff;
+    border-left: 5px solid #3478c9;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.confidence-card h3 {
+    color: #174b83;
+    margin-top: 0;
+}
+
+.confidence-card p {
+    line-height: 1.6;
+}
+
+/* CONFIDENCE RELIABILITY */
+
+.confidence-card {
+    background: #eef5ff;
+    border-left: 5px solid #3478c9;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.confidence-card h3 {
+    color: #174b83;
+    margin-top: 0;
+}
+
+.confidence-card p {
+    line-height: 1.6;
+}

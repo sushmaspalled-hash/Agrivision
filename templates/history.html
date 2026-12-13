@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision | Prediction History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>AgriVision</h1>
+        <p>Prediction History</p>
+        <a href="/" style="color:white;">Back to Home</a>
+    </header>
+
+    <main class="container">
+        <h2>Previous Predictions</h2>
+
+        {% if predictions %}
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Crop</th>
+                        <th>Disease</th>
+                        <th>Status</th>
+                        <th>Confidence</th>
+                    <th>Affected Area</th>
+                    <th>Severity</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in predictions %}
+                    <tr>
+                        <td>{{ p[0] }}</td>
+                        <td>
+                            <img src="{{ url_for('static', filename='uploads/' + p[1]) }}"
+                                 width="65" alt="Leaf image">
+                        </td>
+                        <td>{{ p[2] }}</td>
+                        <td>{{ p[3] }}</td>
+                        <td>{{ p[4] }}</td>
+                        <td>{{ "%.2f"|format(p[5]) }}%</td>
+                        <td>{{ "%.2f"|format(p[7] or 0) }}%</td>
+                        <td>{{ p[8] or "Unknown" }}</td>
+                        <td>{{ p[6] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No prediction history available.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

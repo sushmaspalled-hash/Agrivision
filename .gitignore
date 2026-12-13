@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+dataset/
+static/uploads/*
+!static/uploads/.gitkeep
+database/*.db
+
+# Keep only the production model
+models/*.keras
+!models/agrivision_best.keras

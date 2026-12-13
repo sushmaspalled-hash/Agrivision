@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision - Plant Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav style="text-align:right; padding:15px;"><a href="/history">Prediction History</a></nav>
+
+<header>
+    <h2>AgriVision</h2>
+    <p>AI-Powered Plant Disease Detection</p>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>Protect Your Crops with AI</h1>
+        <p>Upload a leaf image to identify potential plant diseases.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="leaf_image" accept=".jpg,.jpeg,.png" required>
+            <button type="submit">Analyze Leaf Image</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+        <div class="result">
+            <h2>Analysis Results</h2>
+            <img src="{{ image_url }}" alt="Uploaded leaf">
+
+            <p><strong>Crop:</strong> {{ result.crop }}</p>
+            <p><strong>Disease:</strong> {{ result.disease }}</p>
+            <p><strong>Status:</strong> {{ result.status }}</p>
+            <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+
+            
+    <div class="severity-card">
+        
+    <div class="confidence-card">
+        <h3>Prediction Reliability</h3>
+        <p>
+            <strong>Confidence Level:</strong>
+            {{ result.confidence_level }}
+        </p>
+        <p>{{ result.confidence_message }}</p>
+    </div>
+    <h3>Leaf Disease Severity</h3>
+        <p><strong>Affected Leaf Area:</strong> {{ result.affected_area }}%</p>
+        <p><strong>Severity Level:</strong> {{ result.severity }}</p>
+    </div>
+    \n
+    {% if gradcam_url %}
+    <div class="gradcam-card">
+        <h3>Grad-CAM Explainability</h3>
+        <p>Highlighted regions that influenced the model prediction.</p>
+        <img src="{{ gradcam_url }}" alt="Grad-CAM heatmap"
+             style="width:100%;max-width:400px;border-radius:10px;">
+    </div>
+    {% endif %}
+    \n<h2>Disease Information</h2>
+            <p>{{ recommendation.description }}</p>
+
+            <h3>Common Symptoms</h3>
+            <p>{{ recommendation.symptoms }}</p>
+
+            <h3>Recommended Management</h3>
+            <ul>
+                {% for item in recommendation.management %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </section>
+</main>
+
+<footer>
+    <p>AgriVision | Crop Health Intelligence System</p>
+</footer>
+
+</body>
+</html>

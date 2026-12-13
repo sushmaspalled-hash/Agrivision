@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body class="dashboard-page">
+
+<header class="dashboard-header">
+    <div>
+        <h1>AgriVision</h1>
+        <p>Crop Health Intelligence Dashboard</p>
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/history">Prediction History</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-heading">
+        <h2>Crop Health Overview</h2>
+        <p>Monitor plant disease predictions and crop health.</p>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Total Predictions</span>
+            <h2>{{ total }}</h2>
+            <p>Images analyzed</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Healthy Crops</span>
+            <h2>{{ healthy }}</h2>
+            <p>Healthy predictions</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Disease Detected</span>
+            <h2>{{ diseased }}</h2>
+            <p>Disease predictions</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Average Confidence</span>
+            <h2>{{ average }}%</h2>
+            <p>Model confidence score</p>
+        </div>
+    </section>
+
+    
+<section class="chart-section">
+    <h2>Crop-wise Analysis</h2>
+    <p>Number of predictions for each crop.</p>
+    <div id="cropChart" style="width:100%;height:400px;"></div>
+</section>
+\n<section class="chart-section">
+        <div class="chart-heading">
+            <h2>Disease Distribution</h2>
+            <p>Distribution of detected diseases across predictions.</p>
+        </div>
+        <div id="diseaseChart"></div>
+    </section>
+
+    
+<section class="chart-section recent-section">
+    <div class="chart-heading">
+        <h2>Recent Predictions</h2>
+        <p>Your five latest plant disease analysis results.</p>
+    </div>
+
+    {% if recent_predictions %}
+    <div style="overflow-x:auto;">
+        <table class="recent-table">
+            <thead>
+                <tr>
+                    <th>Leaf Image</th>
+                    <th>Crop</th>
+                    <th>Disease</th>
+                    <th>Status</th>
+                    <th>Confidence</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in recent_predictions %}
+                <tr>
+                    <td>
+                        <img src="{{ url_for('static', filename='uploads/' + p[0]) }}"
+                             alt="Leaf image" width="55">
+                    </td>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ p[2] }}</td>
+                    <td>{{ p[3] }}</td>
+                    <td>{{ "%.2f"|format(p[4]) }}%</td>
+                    <td>{{ p[5] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No predictions available yet.</p>
+    {% endif %}
+
+    <a href="/history" class="history-button">View All Predictions</a>
+</section>
+
+<div class="dashboard-actions">
+        <a href="/">Analyze Another Leaf</a>
+        <a href="/history">View All Predictions</a>
+    </div>
+
+</main>
+
+<footer class="dashboard-footer">
+    <p>AgriVision | AI-Powered Plant Disease Detection System</p>
+</footer>
+
+<script>
+const labels = {{ labels | tojson }};
+const values = {{ values | tojson }};
+
+Plotly.newPlot("diseaseChart", [{
+    labels: labels,
+    values: values,
+    type: "pie",
+    hole: 0.55,
+    textinfo: "label+percent",
+    hoverinfo: "label+value+percent"
+}], {
+    height: 420,
+    margin: {t: 30, b: 30, l: 30, r: 30},
+    showlegend: true,
+    legend: {orientation: "h", y: -0.15}
+}, {
+    responsive: true,
+    displayModeBar: false
+});
+</script>
+
+
+<script>
+const cropLabels = {{ crop_labels | tojson }};
+const cropValues = {{ crop_values | tojson }};
+
+Plotly.newPlot("cropChart", [{
+    x: cropLabels,
+    y: cropValues,
+    type: "bar",
+    text: cropValues,
+    textposition: "auto"
+}], {
+    title: "Predictions by Crop",
+    xaxis: {title: "Crop"},
+    yaxis: {title: "Number of Predictions"},
+    responsive: true
+});
+</script>
+\n</body>
+</html>
